@@ -14,7 +14,6 @@ export default function Home() {
   const [selected, setSelected] = useState<number | null>(null);
   const [joined, setJoined] = useState(false);
   const [name, setName] = useState("NEW SWAMP LEGEND");
-  const [fileName, setFileName] = useState("");
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -36,7 +35,6 @@ export default function Home() {
       return;
     }
     setError("");
-    setFileName(file.name);
     setPhoto(URL.createObjectURL(file));
     setSelected(null);
     setJoined(false);
