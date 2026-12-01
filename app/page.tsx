@@ -40,18 +40,14 @@ export default function Home() {
           <div className="eyebrow"><span className="pulse" /> THE SWAMP IS GETTING BIGGER</div>
           <h1>MAKE ME<br/><span>FROGINAL.</span></h1>
           <p className="hero-text">Your face. Your frog. Your place in the most questionable city on the internet.</p>
-          <a className="primary-button" href="#create">GET FROGINAL <span>↓</span></a>
-          <div className="hero-note">NO WALLET. NO GATEKEEPING. JUST SWAMP ENERGY.</div>
+          <a className="primary-button" href="#create">CHOOSE YOUR FROG <span>↓</span></a>
+          <div className="hero-note">1. UPLOAD YOUR PHOTO · 2. PICK YOUR FROGINAL · 3. JOIN THE CITY</div>
         </div>
-        <div className="hero-art" aria-label="Pixel-art frog character illustration">
-          <div className="sun-disc" />
-          <div className="pixel-cloud cloud-one" />
-          <div className="pixel-cloud cloud-two" />
-          <div className="hero-platform"><div className="platform-top" /><div className="platform-side" /></div>
-          <div className="hero-frog"><div className="frog-eye left" /><div className="frog-eye right" /><div className="frog-mouth" /><div className="frog-shirt">SWAMP<br/>CEO</div></div>
-          <div className="float-tag tag-one">RARE-ish</div><div className="float-tag tag-two">100% FROG</div>
-          <div className="spark spark-one">✦</div><div className="spark spark-two">✳</div>
-        </div>
+        <label className="upload-card hero-upload-card" htmlFor="photo-upload">
+          {photo ? <img className="uploaded-photo" src={photo} alt="Your uploaded photo preview" /> : <div className="upload-placeholder"><span className="upload-icon">＋</span><strong>DROP YOUR PHOTO HERE</strong><small>Upload a selfie or portrait · JPG, PNG, WEBP</small><span className="primary-button">CHOOSE IMAGE <span>↑</span></span></div>}
+          <input id="photo-upload" type="file" accept="image/png,image/jpeg,image/webp" onChange={e => handleUpload(e.target.files?.[0])} />
+          {photo && <span className="change-photo">CHANGE PHOTO</span>}
+        </label>
       </section>
 
       <section className="create-section" id="create">
@@ -60,12 +56,7 @@ export default function Home() {
           <h2>ENTER THE <span>SWAMP.</span></h2>
           <p className="section-intro">Drop in a photo. Pick the frog version of yourself. Become local legend material.</p>
           <div className="creator-grid">
-            <label className="upload-card" htmlFor="photo-upload">
-              {photo ? <img className="uploaded-photo" src={photo} alt="Your uploaded photo" /> : <div className="upload-placeholder"><span className="upload-icon">＋</span><strong>DROP YOUR PHOTO HERE</strong><small>or click to browse · JPG, PNG, WEBP</small></div>}
-              <input id="photo-upload" type="file" accept="image/png,image/jpeg,image/webp" onChange={e => handleUpload(e.target.files?.[0])} />
-              {photo && <span className="change-photo">CHANGE PHOTO</span>}
-            </label>
-            <div className="creator-controls">
+            <div className="creator-controls full-controls">
               <div className="step-heading"><span>STEP 1</span><strong>UPLOAD YOUR HUMAN FORM</strong></div>
               <div className="step-heading second"><span>STEP 2</span><strong>CHOOSE YOUR FROGINAL</strong></div>
               <div className="character-grid">
