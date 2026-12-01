@@ -56,3 +56,9 @@ h1{font-size:clamp(38px,5.3vw,68px)}h1 span,h2 span{color:var(--orange)}
 .footer{min-height:90px;display:flex;align-items:center;justify-content:space-between;gap:20px}.footer>span{font-size:6px;color:#777}
 @media(max-width:760px){.wrap{width:min(100% - 32px,600px)}.nav{height:66px}.nav-link{font-size:6px}.hero{grid-template-columns:1fr;padding-block:55px;gap:35px}.hero-art{height:350px}.hero-frog{transform:translateX(-50%) scale(.82);transform-origin:bottom}.creator-grid{grid-template-columns:1fr}.upload-card,.uploaded-photo{min-height:300px;height:300px}.city-heading{align-items:flex-start;gap:15px}.city-count strong{font-size:18px}.city-count small{font-size:6px}.city-map{height:390px}.map-building{transform:scale(.75)}.hotel-building{left:4%}.arcade-building{right:3%}.shop-building{left:39%}.map-label{font-size:5px;padding:5px}.footer{padding-block:22px;flex-wrap:wrap}.footer>span{font-size:5px}}
 @media(max-width:420px){h1{font-size:35px}.character-card{min-height:165px;padding:9px}.character-card strong{font-size:7px}.card-stats{font-size:8px}.city-map{height:340px}.map-building{width:90px;height:70px}.district-list{font-size:6px}.brand{font-size:16px}.brand-sub{display:none}}
+/* Top-of-page photo entry point */
+.hero-upload-card{min-height:390px;box-shadow:9px 9px 0 var(--ink);border:2px dashed var(--ink);background:#fff;}
+.hero-upload-card .upload-placeholder{gap:16px;}
+.hero-upload-card .upload-placeholder .primary-button{margin-top:5px;}
+.full-controls{width:100%;}
+@media(max-width:760px){.hero-upload-card{min-height:300px}.hero-upload-card .uploaded-photo{height:300px}}
