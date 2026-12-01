@@ -62,3 +62,49 @@ h1{font-size:clamp(38px,5.3vw,68px)}h1 span,h2 span{color:var(--orange)}
 .hero-upload-card .upload-placeholder .primary-button{margin-top:5px;}
 .full-controls{width:100%;}
 @media(max-width:760px){.hero-upload-card{min-height:300px}.hero-upload-card .uploaded-photo{height:300px}}
+
+
+/* Make Me Froginal creation interface polish */
+.hero{gap:48px}
+.hero-upload-card{min-height:430px;display:flex;align-items:stretch;justify-content:stretch;border:2px dashed #777;background:#fff;transition:background .18s,border-color .18s,transform .18s}
+.hero-upload-card.is-dragging{border:3px dashed var(--orange);background:#fff5e9;transform:scale(1.01)}
+.hero-upload-card.has-photo{border-style:solid}
+.upload-trigger{width:100%;min-height:426px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.upload-trigger:focus-visible,.change-photo:focus-visible,.character-card:focus-visible,.join-button:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.upload-format{font-family:'Press Start 2P';font-size:7px;color:#999;line-height:1.8}
+.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.hero-upload-card .uploaded-photo{width:100%;height:426px;object-fit:contain;background:#e9e5d8}
+.photo-overlay{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;background:linear-gradient(transparent,#171717d9);color:white}
+.photo-ready{font-family:'Press Start 2P';font-size:8px}
+.change-photo{position:static;border:2px solid white;background:var(--yellow);color:var(--ink);font-family:'Press Start 2P';font-size:7px;cursor:pointer;padding:10px}
+.upload-error{position:absolute;left:12px;right:12px;top:12px;margin:0;padding:10px;background:#fff0ed;border:1px solid #c43d2b;color:#9d2418;font-size:12px;font-weight:700}
+.hero-steps{display:flex;align-items:center;gap:12px;margin-top:32px;color:#777;font-family:'Press Start 2P';font-size:7px}
+.hero-steps span{display:flex;align-items:center;gap:7px}
+.hero-steps b{display:grid;place-items:center;width:22px;height:22px;background:var(--yellow);border:1px solid var(--ink);color:var(--ink);font-size:7px}
+.hero-steps i{font-style:normal;color:var(--orange)}
+.creator-grid{grid-template-columns:1fr}
+.full-controls{grid-column:1/-1;width:100%}
+.step-heading small{margin-left:auto;color:#8a887f;font-family:'Press Start 2P';font-size:6px}
+.character-card{min-height:185px;padding:17px}
+.character-tag{position:absolute;top:10px;right:10px;font-family:'Press Start 2P';font-size:6px;background:#ffffffa8;padding:5px 6px}
+.character-pixel{font-size:38px;line-height:1.3;margin:9px 0 3px}
+.name-field input{font-size:16px;letter-spacing:.04em}
+.city-map{background-size:cover;background-position:center}
+.map-empty-pin{width:auto;height:auto;min-width:72px;padding:12px 10px;border-radius:0;font-size:7px;left:67%;top:53%}
+@media(max-width:760px){
+  .hero{gap:30px}
+  .hero-upload-card{min-height:300px}
+  .upload-trigger{min-height:296px}
+  .hero-upload-card .uploaded-photo{height:296px}
+  .hero-steps{gap:7px;flex-wrap:wrap;font-size:6px}
+  .hero-steps b{width:19px;height:19px}
+  .step-heading small{font-size:5px}
+}
+@media(max-width:480px){
+  .hero-steps{gap:5px}
+  .hero-steps span{gap:4px}
+  .hero-steps i{font-size:8px}
+  .character-card{min-height:175px}
+  .character-pixel{font-size:32px}
+  .photo-overlay{align-items:flex-start;flex-direction:column}
+}
