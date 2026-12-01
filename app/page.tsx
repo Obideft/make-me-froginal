@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 
 const characters = [
   { title: "CEO OF THE SWAMP", role: "Chief lily-pad officer", stats: ["HUSTLE 98", "CROAK 42", "DRIP 91"], color: "mint", emoji: "🐸", tag: "THE BOSS" },
@@ -52,7 +53,7 @@ export default function Home() {
           <div className="eyebrow"><span className="pulse" /> THE SWAMP IS GETTING BIGGER</div>
           <h1>MAKE ME<br/><span>FROGINAL.</span></h1>
           <p className="hero-text">Turn your human form into a certified swamp legend. Pick your frog, claim your name, and find your spot in the city.</p>
-          <a className="primary-button" href="#create">LET'S FROGINALIZE <span>↓</span></a>
+          <a className="primary-button" href="#create">LET&apos;S FROGINALIZE <span>↓</span></a>
           <div className="hero-note">NO WALLET. NO GATEKEEPING. JUST GOOD FROG ENERGY.</div>
           <div className="hero-steps"><span><b>01</b> UPLOAD</span><i>→</i><span><b>02</b> CHOOSE</span><i>→</i><span><b>03</b> JOIN</span></div>
         </div>
@@ -60,7 +61,7 @@ export default function Home() {
           onDragOver={e => { e.preventDefault(); setDragging(true); }}
           onDragLeave={() => setDragging(false)}
           onDrop={e => { e.preventDefault(); setDragging(false); handleUpload(e.dataTransfer.files?.[0]); }}>
-          {photo ? <img className="uploaded-photo" src={photo} alt="Your uploaded photo preview" /> : (
+          {photo ? <Image className="uploaded-photo" src={photo} alt="Your uploaded photo preview" width={800} height={800} unoptimized /> : (
             <button type="button" className="upload-placeholder upload-trigger" onClick={() => inputRef.current?.click()}>
               <span className="upload-icon">＋</span>
               <strong>DROP YOUR PHOTO HERE</strong>
@@ -99,7 +100,7 @@ export default function Home() {
               <button className="primary-button join-button" disabled={!photo || selected === null || !name.trim()} onClick={() => setJoined(true)}>ADD ME TO SWAMP CITY <span>→</span></button>
               {!photo && <p className="helper-text">↑ Start by uploading a photo above to unlock your frog styles.</p>}
               {photo && selected === null && <p className="helper-text">Nice photo. Now pick the version of you that belongs in the swamp.</p>}
-              {joined && <p className="success-note" role="status">YOU'RE ON THE MAP! {name} has joined this local preview.</p>}
+              {joined && <p className="success-note" role="status">YOU&apos;RE ON THE MAP! {name} has joined this local preview.</p>}
             </div>
           </div>
           <p className="demo-note">EARLY PREVIEW: character styles are sample designs. AI photo transformation, shared accounts and permanent city placement are the next build steps.</p>
